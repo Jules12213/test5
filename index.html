@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHome Pro - Maison Connectée & Sécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0a1628; --navy-mid: #142240; --electric: #00d4ff;
+    --electric-dim: #0099bb; --gold: #f5a623; --white: #ffffff;
+    --off-white: #f0f4f8; --text-muted: #8899aa; --card-bg: #0d1f3c;
+    --card-border: rgba(0,212,255,0.15); --success: #00e676;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(10,22,40,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--card-border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--white); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--electric); box-shadow: 0 0 8px var(--electric); display: inline-block; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--electric); }
+  .nav-cta { background: var(--electric); color: var(--navy); border: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; font-size: 0.875rem; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  .hero { min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(0,212,255,0.07) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 100px; padding: 6px 16px; font-size: 0.8rem; font-weight: 500; color: var(--electric); margin-bottom: 2rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--electric); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; max-width: 750px; margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--electric); }
+  .hero p { font-size: 1.125rem; color: var(--text-muted); max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--electric); color: var(--navy); border: none; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: transform 0.15s, box-shadow 0.15s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); padding: 14px 32px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--electric); color: var(--electric); }
+
+  .trust-bar { border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--text-muted); }
+  .trust-item svg { color: var(--electric); flex-shrink: 0; }
+  .trust-num { font-weight: 600; color: var(--white); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--electric); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; margin-bottom: 1rem; line-height: 1.15; }
+  .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 500px; font-weight: 300; margin-bottom: 3rem; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .product-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+  .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--electric), transparent); opacity: 0; transition: opacity 0.2s; }
+  .product-card:hover { border-color: rgba(0,212,255,0.4); transform: translateY(-4px); }
+  .product-card:hover::before { opacity: 1; }
+  .product-badge { position: absolute; top: 1rem; right: 1rem; background: rgba(245,166,35,0.15); color: var(--gold); border: 1px solid rgba(245,166,35,0.3); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 100px; text-transform: uppercase; }
+  .product-badge.new { background: rgba(0,212,255,0.1); color: var(--electric); border-color: rgba(0,212,255,0.3); }
+  .product-icon { width: 56px; height: 56px; border-radius: 14px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.75rem; }
+  .product-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .product-card p { font-size: 0.875rem; color: var(--text-muted); font-weight: 300; flex: 1; margin-bottom: 1.25rem; }
+  .product-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 1rem; }
+  .price-main { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; }
+  .price-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+  .price-save { font-size: 0.75rem; color: var(--success); font-weight: 500; }
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .stars span { color: var(--text-muted); font-size: 0.75rem; margin-left: 4px; }
+  .btn-amazon { background: var(--gold); color: #1a0f00; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.15s; text-decoration: none; }
+  .btn-amazon:hover { opacity: 0.88; }
+
+  .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .cat-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.25rem; display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: var(--white); transition: border-color 0.2s, background 0.2s; }
+  .cat-card:hover { border-color: rgba(0,212,255,0.5); background: rgba(0,212,255,0.04); }
+  .cat-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .cat-info h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+  .cat-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .step { text-align: center; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: rgba(0,212,255,0.15); line-height: 1; margin-bottom: 1rem; }
+  .step h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.875rem; color: var(--text-muted); font-weight: 300; }
+
+  .promo-banner { background: linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(0,153,187,0.05) 100%); border: 1px solid var(--card-border); border-radius: 20px; padding: 3rem 2rem; text-align: center; max-width: 1100px; margin: 0 auto 4rem; }
+  .promo-banner h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .promo-banner p { color: var(--text-muted); margin-bottom: 1.5rem; }
+  .email-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 420px; margin: 0 auto; }
+  .email-row input { flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.3); background: rgba(0,212,255,0.06); color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; }
+
+  .affiliate-notice { background: rgba(245,166,35,0.06); border-top: 1px solid rgba(245,166,35,0.15); padding: 1rem 2rem; text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+  footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+  footer a { color: var(--text-muted); }
+
+  /* Guide pages */
+  .guide-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .guide-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--electric); }
+  .guide-card p { font-size: 0.9rem; color: var(--text-muted); font-weight: 300; line-height: 1.7; }
+  .guide-card ul { margin: 1rem 0 0 1.2rem; }
+  .guide-card ul li { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .container { padding: 3rem 1rem; }
+    .promo-banner { margin: 0 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>SmartHome<span style="color:var(--electric)">Pro</span></a>
+  <ul class="nav-links">
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#categories">Catégories</a></li>
+    <li><a href="#guides">Guides</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})">Voir les offres →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="hero-badge-dot"></span> Partenaire Amazon Officiel</div>
+  <h1>Sécurisez &amp; connectez votre <span>maison intelligente</span></h1>
+  <p>Les meilleurs produits de domotique et sécurité sélectionnés par des experts. Caméras 4K, serrures connectées, alarmes, robots tondeuses.</p>
+  <div class="hero-cta-group">
+    <a href="#produits" class="btn-primary">Voir les produits ↓</a>
+    <a href="#guides" class="btn-outline">Lire les guides</a>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+    <span><span class="trust-num">500+</span> produits testés</span>
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span><span class="trust-num">100%</span> produits Amazon Prime</span>
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+    <span><span class="trust-num">12K+</span> lecteurs satisfaits</span>
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+    <span>Mis à jour <span class="trust-num">chaque semaine</span></span>
+  </div>
+</div>
+
+<!-- PRODUITS VEDETTES -->
+<div class="container" id="produits">
+  <p class="section-label">Sélection du moment</p>
+  <h2 class="section-title">Produits les mieux notés</h2>
+  <p class="section-sub">Notre équipe analyse et compare chaque produit pour vous garantir les meilleures recommandations.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-badge">Best-seller</span>
+      <div class="product-icon">📷</div>
+      <h3>Caméra extérieure 4K TP-Link</h3>
+      <p>Vision nocturne couleur, IA détection mouvement, résistance IP67, stockage local &amp; cloud.</p>
+      <div class="stars">★★★★★ <span>(4 286 avis)</span></div>
+      <div class="product-price">
+        <span class="price-main">89,99 €</span>
+        <span class="price-old">129,99 €</span>
+        <span class="price-save">-31%</span>
+      </div>
+      <!-- REMPLACEZ le href par votre lien affilié Amazon avec ?tag=VOTRE-TAG-21 -->
+      <a class="btn-amazon" href="https://www.amazon.fr/s?k=camera+exterieure+4k+tp-link&tag=VOTRE-TAG-21" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.44c-.36-.18-.72-.17-1.1.05-1.64 1.01-3.44 1.52-5.32 1.52-3.77 0-7.1-1.93-9.02-4.82-.29-.44-.88-.56-1.32-.27-.44.29-.56.88-.27 1.32 2.23 3.39 6.09 5.62 10.61 5.62 2.2 0 4.33-.59 6.2-1.74.44-.27.57-.86.3-1.3a.96.96 0 00-.08-.38z"/><path d="M20.44 13.06c-.14-.36-.48-.58-.86-.55-.38.03-.7.3-.78.67-.5 2.3-1.77 4.3-3.62 5.73-.36.28-.44.8-.16 1.16.16.21.4.32.66.32.18 0 .35-.06.5-.17 2.14-1.66 3.62-4 4.2-6.74.05-.16.06-.29.06-.42z"/></svg>
+        Voir sur Amazon
+      </a>
+    </div>
+
+    <div class="product-card">
+      <span class="product-badge new">Nouveau</span>
+      <div class="product-icon">🔐</div>
+      <h3>Serrure connectée Yale Linus</h3>
+      <p>Bluetooth &amp; Wi-Fi, codes temporaires, journal d'accès, compatible Alexa &amp; Google Home.</p>
+      <div class="stars">★★★★☆ <span>(1 847 avis)</span></div>
+      <div class="product-price">
+        <span class="price-main">169,00 €</span>
+        <span class="price-old">199,00 €</span>
+        <span class="price-save">-15%</span>
+      </div>
+      <a class="btn-amazon" href="https://www.amazon.fr/s?k=yale+linus+serrure+connectee&tag=VOTRE-TAG-21" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.44c-.36-.18-.72-.17-1.1.05-1.64 1.01-3.44 1.52-5.32 1.52-3.77 0-7.1-1.93-9.02-4.82-.29-.44-.88-.56-1.32-.27-.44.29-.56.88-.27 1.32 2.23 3.39 6.09 5.62 10.61 5.62 2.2 0 4.33-.59 6.2-1.74.44-.27.57-.86.3-1.3a.96.96 0 00-.08-.38z"/><path d="M20.44 13.06c-.14-.36-.48-.58-.86-.55-.38.03-.7.3-.78.67-.5 2.3-1.77 4.3-3.62 5.73-.36.28-.44.8-.16 1.16.16.21.4.32.66.32.18 0 .35-.06.5-.17 2.14-1.66 3.62-4 4.2-6.74.05-.16.06-.29.06-.42z"/></svg>
+        Voir sur Amazon
+      </a>
+    </div>
+
+    <div class="product-card">
+      <span class="product-badge">Top choix</span>
+      <div class="product-icon">🚨</div>
+      <h3>Alarme Somfy Protect Pack</h3>
+      <p>Centrale GSM, capteurs mouvement &amp; ouverture, sirène 110dB, télécommande, sans abonnement.</p>
+      <div class="stars">★★★★★ <span>(3 192 avis)</span></div>
+      <div class="product-price">
+        <span class="price-main">349,00 €</span>
+        <span class="price-old">429,00 €</span>
+        <span class="price-save">-19%</span>
+      </div>
+      <a class="btn-amazon" href="https://www.amazon.fr/s?k=somfy+protect+alarme&tag=VOTRE-TAG-21" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.44c-.36-.18-.72-.17-1.1.05-1.64 1.01-3.44 1.52-5.32 1.52-3.77 0-7.1-1.93-9.02-4.82-.29-.44-.88-.56-1.32-.27-.44.29-.56.88-.27 1.32 2.23 3.39 6.09 5.62 10.61 5.62 2.2 0 4.33-.59 6.2-1.74.44-.27.57-.86.3-1.3a.96.96 0 00-.08-.38z"/><path d="M20.44 13.06c-.14-.36-.48-.58-.86-.55-.38.03-.7.3-.78.67-.5 2.3-1.77 4.3-3.62 5.73-.36.28-.44.8-.16 1.16.16.21.4.32.66.32.18 0 .35-.06.5-.17 2.14-1.66 3.62-4 4.2-6.74.05-.16.06-.29.06-.42z"/></svg>
+        Voir sur Amazon
+      </a>
+    </div>
+
+    <div class="product-card">
+      <span class="product-badge new">Promo</span>
+      <div class="product-icon">🤖</div>
+      <h3>Robot tondeuse Husqvarna 315X</h3>
+      <p>Jusqu'à 1 600 m², GPS intégré, app connectée, coupe silencieuse, gestion multi-zones.</p>
+      <div class="stars">★★★★☆ <span>(2 415 avis)</span></div>
+      <div class="product-price">
+        <span class="price-main">1 299,00 €</span>
+        <span class="price-old">1 599,00 €</span>
+        <span class="price-save">-19%</span>
+      </div>
+      <a class="btn-amazon" href="https://www.amazon.fr/s?k=husqvarna+automower+315x&tag=VOTRE-TAG-21" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.44c-.36-.18-.72-.17-1.1.05-1.64 1.01-3.44 1.52-5.32 1.52-3.77 0-7.1-1.93-9.02-4.82-.29-.44-.88-.56-1.32-.27-.44.29-.56.88-.27 1.32 2.23 3.39 6.09 5.62 10.61 5.62 2.2 0 4.33-.59 6.2-1.74.44-.27.57-.86.3-1.3a.96.96 0 00-.08-.38z"/><path d="M20.44 13.06c-.14-.36-.48-.58-.86-.55-.38.03-.7.3-.78.67-.5 2.3-1.77 4.3-3.62 5.73-.36.28-.44.8-.16 1.16.16.21.4.32.66.32.18 0 .35-.06.5-.17 2.14-1.66 3.62-4 4.2-6.74.05-.16.06-.29.06-.42z"/></svg>
+        Voir sur Amazon
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="container" id="categories" style="padding-top:0">
+  <p class="section-label">Explorer par thème</p>
+  <h2 class="section-title">Toutes les catégories</h2>
+  <div class="categories-grid">
+    <a class="cat-card" href="#produits"><span class="cat-icon">📷</span><div class="cat-info"><h4>Caméras & surveillance</h4><p>23 produits</p></div></a>
+    <a class="cat-card" href="#produits"><span class="cat-icon">🔐</span><div class="cat-info"><h4>Serrures connectées</h4><p>14 produits</p></div></a>
+    <a class="cat-card" href="#produits"><span class="cat-icon">🚨</span><div class="cat-info"><h4>Systèmes d'alarme</h4><p>18 produits</p></div></a>
+    <a class="cat-card" href="#produits"><span class="cat-icon">🤖</span><div class="cat-info"><h4>Robots tondeuses</h4><p>11 produits</p></div></a>
+    <a class="cat-card" href="#produits"><span class="cat-icon">💡</span><div class="cat-info"><h4>Éclairage intelligent</h4><p>31 produits</p></div></a>
+    <a class="cat-card" href="#produits"><span class="cat-icon">🌡️</span><div class="cat-info"><h4>Thermostats connectés</h4><p>9 produits</p></div></a>
+  </div>
+</div>
+
+<!-- GUIDES -->
+<div class="container" id="guides" style="padding-top:0">
+  <p class="section-label">Conseils experts</p>
+  <h2 class="section-title">Guides d'achat</h2>
+  <p class="section-sub">Tout ce que vous devez savoir avant d'acheter.</p>
+
+  <div class="guide-card">
+    <h3>📷 Comment choisir sa caméra de surveillance extérieure ?</h3>
+    <p>Une caméra 4K offre une résolution 4 fois supérieure au Full HD, idéale pour identifier des visages ou des plaques d'immatriculation à distance. Voici les critères essentiels :</p>
+    <ul>
+      <li><strong>Résolution</strong> : 4K (8 MP) pour une grande zone, 2K (4 MP) pour une entrée</li>
+      <li><strong>Vision nocturne</strong> : préférez la vision nocturne couleur aux infrarouges classiques</li>
+      <li><strong>Indice IP</strong> : IP66 minimum pour l'extérieur, IP67 pour les zones très exposées</li>
+      <li><strong>Stockage</strong> : SD locale + cloud = sécurité optimale</li>
+      <li><strong>IA</strong> : détection de personnes vs simples mouvements évite les fausses alertes</li>
+    </ul>
+  </div>
+
+  <div class="guide-card">
+    <h3>🔐 Serrure connectée : les points à vérifier</h3>
+    <p>Une serrure connectée remplace ou complète votre serrure traditionnelle. Elle permet d'ouvrir votre porte via smartphone, code, empreinte ou clé NFC.</p>
+    <ul>
+      <li><strong>Compatibilité</strong> : vérifiez le type de cylindre de votre porte (européen, suisse...)</li>
+      <li><strong>Connectivité</strong> : Bluetooth seul = portée limitée ; Wi-Fi ou Zigbee = accès à distance</li>
+      <li><strong>Autonomie</strong> : piles AA standard durables 6 à 12 mois selon usage</li>
+      <li><strong>Accès d'urgence</strong> : toujours choisir un modèle avec clé physique de secours</li>
+    </ul>
+  </div>
+
+  <div class="guide-card">
+    <h3>🤖 Robot tondeuse : quel modèle pour votre jardin ?</h3>
+    <p>Un robot tondeuse s'adapte à la surface et au dénivelé de votre jardin. Ne choisissez pas un modèle trop juste en surface, prévoyez 20% de marge.</p>
+    <ul>
+      <li><strong>Moins de 500 m²</strong> : entrée de gamme (Gardena Sileno, Bosch Indego 350)</li>
+      <li><strong>500 à 1 500 m²</strong> : milieu de gamme (Husqvarna 315, Honda Miimo 520)</li>
+      <li><strong>Plus de 1 500 m²</strong> : haut de gamme avec GPS (Husqvarna 435X AWD)</li>
+      <li><strong>Pente</strong> : vérifiez l'angle max supporté (25° à 45° selon les modèles)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="promo-banner" id="newsletter">
+  <p class="section-label" style="text-align:center">Newsletter gratuite</p>
+  <h2>Ne ratez aucune promo Amazon 🔔</h2>
+  <p>Recevez nos alertes dès qu'un produit est en promotion. Gratuit, sans spam.</p>
+  <div class="email-row">
+    <input type="email" placeholder="votre@email.com">
+    <button class="btn-primary">S'inscrire →</button>
+  </div>
+</div>
+
+<!-- MENTION LÉGALE AFFILIÉ (OBLIGATOIRE) -->
+<div class="affiliate-notice">
+  ⚠️ <strong>Mention légale affilié :</strong> Ce site participe au Programme Partenaires d'Amazon EU. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et disponibilités sont indiqués à titre indicatif et peuvent changer.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>SmartHomePro</strong> — Votre guide indépendant pour la maison connectée &amp; la sécurité.<br>
+  <span style="margin-top:0.5rem;display:inline-block">© 2025 SmartHomePro · <a href="#">Politique de confidentialité</a> · <a href="#">Mentions légales</a> · <a href="#">Contact</a></span>
+</footer>
+
+</body>
+</html>
